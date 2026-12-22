@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiblioDesk — Clean Architecture Book Review &amp; Structured Guide</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ecf0ed1df2664301===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C2D12',
+        'on-primary': '#FAF6EB',
+        'primary-hover': '#64220C',
+        'primary-container': '#E7D8BA',
+        'on-primary-container': '#7C2D12',
+        'surface': '#F4ECD8',
+        'on-surface': '#2C221A',
+        'surface-card': '#FAF6EB',
+        'on-surface-card': '#2C221A',
+        'surface-sidebar': '#EDE3CE',
+        'on-surface-sidebar': '#2C221A',
+        'surface-subtle': '#E7D8BA',
+        'on-surface-subtle': '#382B21',
+        'text-secondary': '#6B5B4E',
+        'border': '#D6C7A9',
+        'border-strong': '#6B5B4E',
+        'available': '#3F6212',
+        'on-available': '#FAF6EB',
+        'available-container': '#ECFCCB',
+        'on-available-container': '#3F6212',
+        'reserved': '#92400E',
+        'on-reserved': '#FAF6EB',
+        'reserved-container': '#FEF3C7',
+        'on-reserved-container': '#92400E',
+        'overdue': '#991B1B',
+        'on-overdue': '#FAF6EB',
+        'overdue-container': '#FEE2E2',
+        'on-overdue-container': '#991B1B',
+        'warning-banner': '#FFF7ED',
+        'on-warning-banner': '#9A3412',
+        'rating': '#D97706',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Slim Minimalist Top Navigation Bar -->
+    <header class="h-16 bg-surface-card border-b border-border shrink-0 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto h-full px-3xl flex items-center justify-between gap-2xl">
+        <!-- Brand Logo -->
+        <a href="../media-catalogue/MediaCatalogue.html" class="flex items-center gap-md shrink-0">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_library</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">BiblioDesk</span>
+        </a>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Primary navigation" class="flex items-center gap-xs">
+          <a href="../media-catalogue/MediaCatalogue.html" class="px-md py-sm rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../write-review/WriteReview.html" class="px-md py-sm rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Reading Guides</a>
+          <a href="MediaDetail.html" aria-current="page" class="px-md py-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Book Reviews</a>
+          <a href="../review-queue/ReviewQueue.html" class="px-md py-sm rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">FAQ &amp; Answers</a>
+          <a href="#editorial-standards" class="px-md py-sm rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+        </nav>
+
+        <!-- Clean Top-Right Search Bar -->
+        <div class="relative w-64 shrink-0">
+          <span class="material-symbols-outlined text-headline-md text-text-secondary absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search site" placeholder="Search reviews &amp; guides..." class="w-full h-10 pl-3xl pr-md rounded bg-surface border border-border text-on-surface placeholder:text-text-secondary font-body text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3xl py-2xl flex flex-col gap-3xl">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-sm font-label text-label-md text-text-secondary">
+        <a href="../media-catalogue/MediaCatalogue.html" class="hover:text-primary transition-colors duration-state-change ease-state-change">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../media-catalogue/MediaCatalogue.html#latest-reviews" class="hover:text-primary transition-colors duration-state-change ease-state-change">Book Reviews</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-on-surface">Clean Architecture</span>
+      </nav>
+
+      <!-- Top Section: Book Overview + Key Verdict -->
+      <section class="bg-surface-card border border-border rounded-lg p-3xl">
+        <div class="flex gap-3xl items-start">
+          <!-- Book Cover -->
+          <div class="w-56 shrink-0 rounded-lg overflow-hidden border border-border bg-surface-subtle">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBipAa_ow3Ye-YUBi-r2c2bnSHu30Huq0fM1c5iQooJi5owGKgW1YEsOJ0CNI_3vgdInP2HdJkovjSOD1Uz1erW4ZMDfBmDNZs1EQC-BSrrmGNkX1kGgPc-OemOSlsNA7V-dmNt90rEbhQEZXe8gBz9tZOQyv0-o-h0JuiVHIT5jpOBuUl8LOERDAh5t38XcOa5iIlDf6lNbuaZpv0xnTwPA1J06PecejsdqJ7vTJAwoHNUtCgPCnPUiuIRjuHd2nd2" alt="Clean Architecture by Robert C. Martin book cover" class="w-full h-80 object-cover" data-stitch-original-src="4e0457b86e755ea7===../../images/cover_clean_architecture.jpg">
+          </div>
+
+          <!-- Book Metadata & Key Verdict -->
+          <div class="flex-1 min-w-0 flex flex-col gap-lg">
+            <div class="flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-md py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Software Architecture</span>
+                <span class="px-md py-xs rounded-full bg-available-container text-on-available-container font-label text-label-sm" data-design-text-token="label-sm">Editorial Pick</span>
+                <span class="inline-flex items-center gap-xs font-label text-label-md text-on-surface tabular-nums ml-xs" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-rating text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span>4.6 / 5</span>
+                  <span class="text-text-secondary">(142 verified reader ratings)</span>
+                </span>
+              </div>
+
+              <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                Clean Architecture: A Craftsman&#39;s Guide to Software Structure and Design
+              </h1>
+
+              <p class="font-body text-title-md text-text-secondary" data-design-text-token="title-md">
+                By <a href="#quick-facts" class="text-primary hover:text-primary-hover underline">Robert C. Martin</a>
+              </p>
+            </div>
+
+            <!-- Metadata Strip -->
+            <div class="grid grid-cols-4 gap-lg py-md px-lg rounded bg-surface border border-border">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Category</span>
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Software Engineering</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Edition</span>
+                <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1st Edition (2017)</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Reading Level</span>
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Intermediate–Senior</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">ISBN-13</span>
+                <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">978-0134494166</span>
+              </div>
+            </div>
+
+            <!-- Key Verdict Callout Box -->
+            <div class="rounded-lg bg-surface-sidebar border border-border p-xl flex flex-col gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">verified</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Key Verdict</h2>
+              </div>
+              <div class="grid grid-cols-2 gap-xl">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-xs text-available">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Who Should Read This</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+                    Mid-level and senior engineers maintaining multi-year codebases who want clear rules for separating business policies from frameworks, databases, and UI layers.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-xs text-reserved">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">info</span>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Who Should Skip It</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+                    First-year programmers still learning syntax, or teams building short-lived prototypes where extra abstraction layers would slow down early iteration.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle Section: Quick Facts Table + 3 Key Takeaways -->
+      <section id="quick-facts" class="grid grid-cols-12 gap-2xl items-stretch">
+        <!-- Quick Facts & Entity Details Table (7 cols) -->
+        <div class="col-span-7 bg-surface-card border border-border rounded-lg overflow-hidden flex flex-col">
+          <div class="px-xl py-lg border-b border-border bg-surface-sidebar">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Quick Facts &amp; Entity Details</h2>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <tbody class="divide-y divide-border">
+              <tr>
+                <th scope="row" class="px-xl py-md font-label text-label-md text-text-secondary w-48">Full Title</th>
+                <td class="px-xl py-md font-body text-body-md text-on-surface">Clean Architecture: A Craftsman&#39;s Guide to Software Structure and Design</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-xl py-md font-label text-label-md text-text-secondary">Author</th>
+                <td class="px-xl py-md font-body text-body-md text-on-surface">Robert C. Martin (Uncle Bob)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-xl py-md font-label text-label-md text-text-secondary">Publisher &amp; Length</th>
+                <td class="px-xl py-md font-body text-body-md text-on-surface tabular-nums">Prentice Hall · 432 pages</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-xl py-md font-label text-label-md text-text-secondary">Core Concepts</th>
+                <td class="px-xl py-md font-body text-body-md text-on-surface">SOLID Principles, Component Coupling, The Dependency Rule, Screaming Architecture</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-xl py-md font-label text-label-md text-text-secondary">Best Paired With</th>
+                <td class="px-xl py-md font-body text-body-md text-on-surface">
+                  <a href="../write-review/WriteReview.html" class="text-primary hover:text-primary-hover underline">Designing Data-Intensive Applications</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3 Key Takeaways Summary Card (5 cols) -->
+        <div class="col-span-5 bg-surface-card border border-border rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">format_list_bulleted</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">3 Key Takeaways</h2>
+          </div>
+          <ul class="flex flex-col gap-md">
+            <li class="flex items-start gap-md">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="label-sm">1</span>
+              <p class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+                <strong>Defer framework decisions:</strong> Treat databases, web frameworks, and delivery mechanisms as replaceable plugins rather than the core of your application.
+              </p>
+            </li>
+            <li class="flex items-start gap-md">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="label-sm">2</span>
+              <p class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+                <strong>Enforce the Dependency Rule:</strong> Source code dependencies must always point inward toward higher-level business policies, never outward toward I/O details.
+              </p>
+            </li>
+            <li class="flex items-start gap-md">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="label-sm">3</span>
+              <p class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+                <strong>Boundaries reduce change cost:</strong> Clear module boundaries allow teams to test domain rules in milliseconds without booting a database or HTTP server.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Reader Reviews Section -->
+      <section class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Reader Reviews</h2>
+          <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">2 Approved Editorial Reviews</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-xl items-stretch">
+          <!-- Review 1 -->
+          <article class="bg-surface-card border border-border rounded-lg p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-xs text-rating" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <span class="font-label text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">Nov 2026</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+                &#34;The chapters on component cohesion and the Dependency Rule gave our platform team a shared vocabulary for untangling a seven-year-old monolith. Not every microservice needs four layers, but knowing where to draw boundaries is priceless.&#34;
+              </p>
+            </div>
+            <div class="pt-md border-t border-border flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Elena Rostova</span>
+                <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Principal Systems Architect</span>
+              </div>
+              <span class="px-sm py-xs rounded-full bg-available-container text-on-available-container font-label text-label-sm" data-design-text-token="label-sm">Verified Reviewer</span>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="bg-surface-card border border-border rounded-lg p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-xs text-rating" aria-label="4 out of 5 stars">
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-headline-md text-border" aria-hidden="true">star</span>
+                </div>
+                <span class="font-label text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">Oct 2026</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+                &#34;Strong conceptual foundation, especially on keeping domain logic independent of ORM models. Some historical hardware anecdotes feel dated, so pair it with a modern distributed systems book for complete coverage.&#34;
+              </p>
+            </div>
+            <div class="pt-md border-t border-border flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">David Kim</span>
+                <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Staff Backend Engineer</span>
+              </div>
+              <span class="px-sm py-xs rounded-full bg-available-container text-on-available-container font-label text-label-sm" data-design-text-token="label-sm">Verified Reviewer</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Embedded FAQPage Schema Section -->
+      <section itemscope itemtype="https://schema.org/FAQPage" class="flex flex-col gap-lg">
+        <div class="flex items-end justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Frequently Asked Questions about Clean Architecture</h2>
+            <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Direct, 40–60 word answers structured for quick reference.</p>
+          </div>
+          <a href="../review-queue/ReviewQueue.html" class="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-xs" data-design-text-token="label-lg">
+            <span>More Q&amp;As</span>
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-xl items-stretch">
+          <article itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="bg-surface-card border border-border rounded-lg p-xl flex flex-col gap-sm">
+            <h3 itemprop="name" class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">
+              Is Clean Architecture still worth reading in 2027?
+            </h3>
+            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+                Yes. While modern cloud frameworks handle more boilerplate than in 2017, the book&#39;s core Dependency Rule—keeping business logic independent of databases, queues, and UI frameworks—remains directly applicable to maintainable backend services, modular monoliths, and long-lived enterprise applications.
+              </p>
+            </div>
+          </article>
+
+          <article itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="bg-surface-card border border-border rounded-lg p-xl flex flex-col gap-sm">
+            <h3 itemprop="name" class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">
+              Should I read Clean Code before Clean Architecture?
+            </h3>
+            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+                If you have fewer than two years of production experience, start with Clean Code to sharpen function naming, small classes, and unit testing. If you already write clean modules and now struggle with cross-service boundaries or tangled dependencies, start directly with Clean Architecture.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Clean SEO-Friendly Footer -->
+    <footer id="editorial-standards" class="bg-surface-sidebar border-t border-border py-3xl shrink-0">
+      <div class="max-w-7xl mx-auto px-3xl flex items-center justify-between gap-2xl">
+        <div class="flex items-center gap-md">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_library</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">BiblioDesk Editorial</span>
+            <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Independent book reviews, reading guides, and structured answers.</span>
+          </div>
+        </div>
+
+        <nav aria-label="Footer links" class="flex items-center gap-xl">
+          <a href="../write-review/WriteReview.html" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">All Guides</a>
+          <a href="../media-catalogue/MediaCatalogue.html#featured-guides" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Topic Clusters</a>
+          <a href="../review-queue/ReviewQueue.html" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">FAQ Hub</a>
+          <a href="../review-queue/ReviewQueue.html#about-bibliodesk" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Editorial Standards</a>
+          <a href="#llms-txt" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">llms.txt</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

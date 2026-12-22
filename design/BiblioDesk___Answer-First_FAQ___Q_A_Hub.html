@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiblioDesk — Ask BiblioDesk: Direct Answers &amp; Reading FAQs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ecf0ed1df2664301===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C2D12',
+        'on-primary': '#FAF6EB',
+        'primary-hover': '#64220C',
+        'primary-container': '#E7D8BA',
+        'on-primary-container': '#7C2D12',
+        'surface': '#F4ECD8',
+        'on-surface': '#2C221A',
+        'surface-card': '#FAF6EB',
+        'on-surface-card': '#2C221A',
+        'surface-sidebar': '#EDE3CE',
+        'on-surface-sidebar': '#2C221A',
+        'surface-subtle': '#E7D8BA',
+        'on-surface-subtle': '#382B21',
+        'text-secondary': '#6B5B4E',
+        'border': '#D6C7A9',
+        'border-strong': '#6B5B4E',
+        'available': '#3F6212',
+        'on-available': '#FAF6EB',
+        'available-container': '#ECFCCB',
+        'on-available-container': '#3F6212',
+        'reserved': '#92400E',
+        'on-reserved': '#FAF6EB',
+        'reserved-container': '#FEF3C7',
+        'on-reserved-container': '#92400E',
+        'overdue': '#991B1B',
+        'on-overdue': '#FAF6EB',
+        'overdue-container': '#FEE2E2',
+        'on-overdue-container': '#991B1B',
+        'warning-banner': '#FFF7ED',
+        'on-warning-banner': '#9A3412',
+        'rating': '#D97706',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Slim Minimalist Top Navigation Bar -->
+    <header class="h-16 bg-surface-card border-b border-border shrink-0 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto h-full px-3xl flex items-center justify-between gap-2xl">
+        <!-- Brand Logo -->
+        <a href="../media-catalogue/MediaCatalogue.html" class="flex items-center gap-md shrink-0">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_library</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">BiblioDesk</span>
+        </a>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Primary navigation" class="flex items-center gap-xs">
+          <a href="../media-catalogue/MediaCatalogue.html" class="px-md py-sm rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../write-review/WriteReview.html" class="px-md py-sm rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Reading Guides</a>
+          <a href="../media-detail/MediaDetail.html" class="px-md py-sm rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Book Reviews</a>
+          <a href="ReviewQueue.html" aria-current="page" class="px-md py-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">FAQ &amp; Answers</a>
+          <a href="#about-bibliodesk" class="px-md py-sm rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+        </nav>
+
+        <!-- Clean Top-Right Search Bar -->
+        <div class="relative w-64 shrink-0">
+          <span class="material-symbols-outlined text-headline-md text-text-secondary absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search site" placeholder="Search reviews &amp; guides..." class="w-full h-10 pl-3xl pr-md rounded bg-surface border border-border text-on-surface placeholder:text-text-secondary font-body text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3xl py-3xl flex flex-col gap-2xl">
+
+      <!-- Clean Centered AEO Header -->
+      <section class="text-center flex flex-col items-center gap-lg pb-xl border-b border-border">
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">quiz</span>
+          Answer-First Knowledge Base
+        </span>
+        <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Ask BiblioDesk — Direct Answers &amp; Reading FAQs
+        </h1>
+        <p class="font-body text-title-md text-text-secondary text-pretty max-w-2xl" data-design-text-token="title-md">
+          Concise, 40–60 word answers to high-intent questions on software architecture, book comparisons, and reading order.
+        </p>
+
+        <!-- FAQ Search Bar -->
+        <div class="relative w-full max-w-xl">
+          <span class="material-symbols-outlined text-headline-md text-text-secondary absolute left-lg top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="faq-search" type="search" aria-label="Search reading questions" placeholder="Search a question, book title, or topic..." class="w-full h-12 pl-section pr-lg rounded bg-surface-card border border-border text-on-surface placeholder:text-text-secondary font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-sm" role="group" aria-label="Filter questions by category">
+          <button type="button" data-filter="all" class="faq-filter-btn px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">All Questions</button>
+          <button type="button" data-filter="Book Comparisons" class="faq-filter-btn px-md py-xs rounded-full bg-surface-card border border-border text-on-surface-subtle hover:border-border-strong font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Book Comparisons</button>
+          <button type="button" data-filter="Learning Paths" class="faq-filter-btn px-md py-xs rounded-full bg-surface-card border border-border text-on-surface-subtle hover:border-border-strong font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Learning Paths</button>
+          <button type="button" data-filter="Technical Reading" class="faq-filter-btn px-md py-xs rounded-full bg-surface-card border border-border text-on-surface-subtle hover:border-border-strong font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Technical Reading</button>
+          <button type="button" data-filter="About BiblioDesk" class="faq-filter-btn px-md py-xs rounded-full bg-surface-card border border-border text-on-surface-subtle hover:border-border-strong font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">About BiblioDesk</button>
+        </div>
+      </section>
+
+      <!-- Answer-First Q&A Card List -->
+      <section itemscope itemtype="https://schema.org/FAQPage" class="flex flex-col gap-lg" id="faq-list">
+
+        <!-- Q1 -->
+        <article data-category="Book Comparisons" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-card bg-surface-card border border-border rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm w-fit" data-design-text-token="label-sm">Book Comparisons</span>
+              <h2 itemprop="name" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+                What is the difference between Clean Architecture and Clean Code?
+              </h2>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary text-headline-md shrink-0" aria-hidden="true">expand_more</span>
+          </div>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer" class="flex flex-col gap-md">
+            <p itemprop="text" class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+              Clean Code focuses on micro-level craftsmanship—naming variables, writing small functions, and structuring readable classes. Clean Architecture zooms out to macro-level system boundaries, showing how to decouple core business rules from databases, web frameworks, and UI layers so large applications remain testable and adaptable over many years.
+            </p>
+            <div class="pt-md border-t border-border flex items-center justify-between">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">48 words · Direct Answer</span>
+              <a href="../media-detail/MediaDetail.html" class="font-label text-label-md text-primary hover:text-primary-hover inline-flex items-center gap-xs" data-design-text-token="label-md">
+                <span>Read Clean Architecture Review</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Q2 -->
+        <article data-category="Technical Reading" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-card bg-surface-card border border-border rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="px-sm py-xs rounded-full bg-available-container text-on-available-container font-label text-label-sm w-fit" data-design-text-token="label-sm">Technical Reading</span>
+              <h2 itemprop="name" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+                Is Designing Data-Intensive Applications still relevant in 2027?
+              </h2>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary text-headline-md shrink-0" aria-hidden="true">expand_more</span>
+          </div>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer" class="flex flex-col gap-md">
+            <p itemprop="text" class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+              Yes, it remains the gold-standard reference for backend and platform engineers in 2027. Rather than teaching transient cloud APIs, Martin Kleppmann explains foundational mechanics—storage engines, replication, consensus, and stream processing—that underpin modern distributed databases, AI data pipelines, and event-driven systems.
+            </p>
+            <div class="pt-md border-t border-border flex items-center justify-between">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">45 words · Direct Answer</span>
+              <a href="../write-review/WriteReview.html" class="font-label text-label-md text-primary hover:text-primary-hover inline-flex items-center gap-xs" data-design-text-token="label-md">
+                <span>See System Design Reading Guide</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Q3 -->
+        <article data-category="Learning Paths" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-card bg-surface-card border border-border rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="px-sm py-xs rounded-full bg-reserved-container text-on-reserved-container font-label text-label-sm w-fit" data-design-text-token="label-sm">Learning Paths</span>
+              <h2 itemprop="name" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+                How should beginners start learning software architecture?
+              </h2>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary text-headline-md shrink-0" aria-hidden="true">expand_more</span>
+          </div>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer" class="flex flex-col gap-md">
+            <p itemprop="text" class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+              Begin by mastering modular code organization in a single service before jumping to microservices. Read a practical scaling overview like System Design Interview, then study Clean Architecture to learn dependency boundaries, and finally deepen your systems intuition with Designing Data-Intensive Applications.
+            </p>
+            <div class="pt-md border-t border-border flex items-center justify-between">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">43 words · Direct Answer</span>
+              <a href="../write-review/WriteReview.html" class="font-label text-label-md text-primary hover:text-primary-hover inline-flex items-center gap-xs" data-design-text-token="label-md">
+                <span>Follow 2027 Reading Path</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Q4 -->
+        <article data-category="Book Comparisons" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-card bg-surface-card border border-border rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm w-fit" data-design-text-token="label-sm">Book Comparisons</span>
+              <h2 itemprop="name" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+                Should backend engineers read The Design of Everyday Things?
+              </h2>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary text-headline-md shrink-0" aria-hidden="true">expand_more</span>
+          </div>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer" class="flex flex-col gap-md">
+            <p itemprop="text" class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+              Yes. Although Don Norman illustrates concepts with doors and kitchen appliances, his principles of affordances, constraints, and error recovery apply directly to developer experience, CLI flags, and REST API design. Engineers who read it build interfaces that prevent misuse by default.
+            </p>
+            <div class="pt-md border-t border-border flex items-center justify-between">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">43 words · Direct Answer</span>
+              <a href="../media-catalogue/MediaCatalogue.html#latest-reviews" class="font-label text-label-md text-primary hover:text-primary-hover inline-flex items-center gap-xs" data-design-text-token="label-md">
+                <span>Browse Design Reviews</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Q5 -->
+        <article id="about-bibliodesk" data-category="About BiblioDesk" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-card bg-surface-card border border-border rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm w-fit" data-design-text-token="label-sm">About BiblioDesk</span>
+              <h2 itemprop="name" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+                How does BiblioDesk evaluate and rate technical books?
+              </h2>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary text-headline-md shrink-0" aria-hidden="true">expand_more</span>
+          </div>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer" class="flex flex-col gap-md">
+            <p itemprop="text" class="font-body text-body-md text-on-surface-subtle text-pretty" data-design-text-token="body-md">
+              Every BiblioDesk review is written by a practicing engineer, designer, or researcher who has read the full edition cover-to-cover. We accept zero publisher sponsorships, verify ISBN and edition currency annually, and publish explicit &#34;Who Should Skip It&#34; criteria alongside every recommendation.
+            </p>
+            <div class="pt-md border-t border-border flex items-center justify-between">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">44 words · Direct Answer</span>
+              <a href="../media-catalogue/MediaCatalogue.html" class="font-label text-label-md text-primary hover:text-primary-hover inline-flex items-center gap-xs" data-design-text-token="label-md">
+                <span>Return to Editorial Home</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Clean SEO-Friendly Footer -->
+    <footer id="editorial-standards" class="bg-surface-sidebar border-t border-border py-3xl shrink-0">
+      <div class="max-w-7xl mx-auto px-3xl flex items-center justify-between gap-2xl">
+        <div class="flex items-center gap-md">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_library</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">BiblioDesk Editorial</span>
+            <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Independent book reviews, reading guides, and structured answers.</span>
+          </div>
+        </div>
+
+        <nav aria-label="Footer links" class="flex items-center gap-xl">
+          <a href="../write-review/WriteReview.html" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">All Guides</a>
+          <a href="../media-catalogue/MediaCatalogue.html#featured-guides" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Topic Clusters</a>
+          <a href="ReviewQueue.html" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">FAQ Hub</a>
+          <a href="#about-bibliodesk" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Editorial Standards</a>
+          <a href="#llms-txt" class="font-label text-label-md text-on-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">llms.txt</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.faq-filter-btn');
+      const cards = document.querySelectorAll('.faq-card');
+      const searchInput = document.getElementById('faq-search');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const text = card.textContent.toLowerCase();
+          const matchesCat = activeFilter === 'all' || cat === activeFilter;
+          const matchesQuery = !q || text.includes(q);
+          card.hidden = !(matchesCat && matchesQuery);
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          buttons.forEach((b) => {
+            if (b === btn) {
+              b.className = 'faq-filter-btn px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change';
+            } else {
+              b.className = 'faq-filter-btn px-md py-xs rounded-full bg-surface-card border border-border text-on-surface-subtle hover:border-border-strong font-label text-label-md transition-colors duration-state-change ease-state-change';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+
+</body></html>

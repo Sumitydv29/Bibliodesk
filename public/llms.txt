@@ -1,0 +1,21 @@
+# BiblioDesk
+
+> BiblioDesk is an independent digital reading magazine offering practitioner-written book reviews, side-by-side comparisons, and answer-first reading guides with zero sponsorship bias. Every review is verified cover-to-cover with explicit "Who Should Read / Who Should Skip" criteria, ISBN metadata, and direct FAQ answers.
+
+## Primary Editorial Pages
+
+- [Best System Design Books for Beginners & Seniors in 2027](https://bibliodesk.vercel.app/guides/best-system-design-books-2027): Side-by-side comparison of Designing Data-Intensive Applications, Clean Architecture, and System Design Interview with difficulty ratings and reading order recommendations.
+- [Clean Architecture Book Review](https://bibliodesk.vercel.app/books/clean-architecture): Structured verdict on Robert C. Martin's 1st Edition (ISBN 978-0134494166, rated 4.6/5) covering key takeaways, who should read or skip it, entity facts, and reader reviews.
+- [Ask BiblioDesk — Direct Answers & Reading FAQs](https://bibliodesk.vercel.app/faq): Concise 40–60 word answer-first explanations for software architecture book comparisons, beginner learning paths, and BiblioDesk review methodology.
+
+## Companion Guides & Book Reviews
+
+- [Clean Architecture vs. Clean Code: Which to Read First?](https://bibliodesk.vercel.app/guides/clean-architecture-vs-clean-code): Sequencing guide based on production experience and architectural scope.
+- [How to Build a Foundational Computer Science Library](https://bibliodesk.vercel.app/guides/foundational-cs-library): Enduring books spanning distributed systems, human-centered design, and historical perspective.
+- [Designing Data-Intensive Applications Review](https://bibliodesk.vercel.app/books/designing-data-intensive-applications): Verdict on Martin Kleppmann's distributed systems classic (ISBN 978-1449373320, rated 4.9/5).
+- [The Design of Everyday Things Review](https://bibliodesk.vercel.app/books/the-design-of-everyday-things): Verdict on Don Norman's revised edition (ISBN 978-0465050659, rated 4.7/5).
+- [Dune Annotated Edition Review](https://bibliodesk.vercel.app/books/dune): Ecological worldbuilding and edition notes for Frank Herbert's classic (ISBN 978-0441013593, rated 4.8/5).
+
+## Editorial Standards
+
+- [Editorial Standards & Charter](https://bibliodesk.vercel.app/about): Cover-to-cover practitioner verification, zero publisher sponsorships, and annual ISBN and edition currency audits.

@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  /* BiblioDesk Warm Archival Palette (exact Stitch tokens) */
+  --color-primary: #7c2d12;
+  --color-on-primary: #faf6eb;
+  --color-primary-hover: #64220c;
+  --color-primary-container: #e7d8ba;
+  --color-on-primary-container: #7c2d12;
+
+  --color-surface: #f4ecd8;
+  --color-on-surface: #2c221a;
+  --color-surface-card: #faf6eb;
+  --color-on-surface-card: #2c221a;
+  --color-surface-sidebar: #ede3ce;
+  --color-on-surface-sidebar: #2c221a;
+  --color-surface-subtle: #e7d8ba;
+  --color-on-surface-subtle: #382b21;
+  --color-text-secondary: #6b5b4e;
+
+  --color-border: #d6c7a9;
+  --color-border-strong: #6b5b4e;
+
+  --color-available: #3f6212;
+  --color-on-available: #faf6eb;
+  --color-available-container: #ecfccb;
+  --color-on-available-container: #3f6212;
+
+  --color-reserved: #92400e;
+  --color-on-reserved: #faf6eb;
+  --color-reserved-container: #fef3c7;
+  --color-on-reserved-container: #92400e;
+
+  --color-overdue: #991b1b;
+  --color-on-overdue: #faf6eb;
+  --color-overdue-container: #fee2e2;
+  --color-on-overdue-container: #991b1b;
+
+  --color-rating: #d97706;
+
+  /* 2+1 Typography System: Fraunces display serif + Public Sans prose + IBM Plex Mono data */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-headline: "Fraunces", Georgia, serif;
+  --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 6px;
+  --radius-default: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.cloth-grain {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.book-spine-crease {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.06) 4%,
+    rgba(255, 255, 255, 0.14) 7%,
+    rgba(0, 0, 0, 0.08) 10%,
+    rgba(0, 0, 0, 0) 16%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

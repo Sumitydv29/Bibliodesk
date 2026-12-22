@@ -1,0 +1,6 @@
+{
+  "name": "BiblioDesk",
+  "description": "Independent digital reading magazine with curated book verdicts, side-by-side comparisons, and answer-first reading guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

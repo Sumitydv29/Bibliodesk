@@ -1,0 +1,22 @@
+# BiblioDesk Robots & AI Crawler Policy
+# Update the Sitemap domain after deploying to your production host.
+
+User-agent: *
+Allow: /
+
+# OpenAI Search & Training Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic Crawler
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity Search Crawler
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://bibliodesk.vercel.app/sitemap.xml
