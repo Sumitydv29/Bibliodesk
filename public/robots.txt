@@ -1,5 +1,4 @@
 # BiblioDesk Robots & AI Crawler Policy
-# Update the Sitemap domain after deploying to your production host.
 
 User-agent: *
 Allow: /
